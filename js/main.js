@@ -190,8 +190,8 @@ form.addEventListener('submit', e => {
     'What I need: ' + message.value.trim() + '\n' +
     'Please confirm scope, timeline and final price. Thank you!';
   $('#preparedMessage').value = text;
-  // wa.me share link (no number hardcoded): opens WhatsApp share picker
-  $('#sendWhatsApp').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+  // Direct WhatsApp link to Aurevyn Digital
+  $('#sendWhatsApp').href = 'https://wa.me/923700132182?text=' + encodeURIComponent(text);
   $('#sendActions').hidden = false;
   status.style.color = '';
   status.textContent = '✓ Your message is ready below. Send it via Fiverr (safest) or share it on WhatsApp.';
@@ -248,8 +248,8 @@ const ANSWERS = {
     'Speed depends mostly on photos/text from you. With content ready, most sites launch within days to two weeks depending on the bundle.'
   ],
   contact: [
-    'Fastest safe route: message us on Fiverr (username in the About section) or use the contact form at the bottom — it prepares a ready-to-send message for Fiverr or WhatsApp.',
-    'Use the contact form below and it will write your message for you, or reach us via Fiverr/LinkedIn from the Contact section. Replies usually the same day (Pakistan time).'
+    'Fastest route: WhatsApp or call +92 370 0132182, message us on Fiverr, or use the contact form at the bottom — it prepares a ready-to-send WhatsApp message.',
+    'WhatsApp/call +92 370 0132182, or use the contact form below and it will write your message for you. Replies usually the same day (Pakistan time).'
   ],
   seo: [
     'Every bundle includes basic SEO setup; Growth and Complete add deeper optimisation. SEO articles are $20–30 each. We never guarantee rankings — nobody honest can — but we build the structure Google needs.',
