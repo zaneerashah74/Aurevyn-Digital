@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — Aurevyn Digital</title>
+<link rel="icon" href="assets/aurevyn-logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b1f;--card:rgba(255,255,255,.055);--border:rgba(255,255,255,.13);--text:#f4f6ff;--muted:#c3c9e6;--teal:#00c2a8;--gold:#f5c451;--danger:#ff8fa3;--grad:linear-gradient(92deg,#a78bfa,#60a5fa 52%,#2dd4bf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -5%,rgba(124,92,255,.32),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(0,194,168,.16),transparent 60%),linear-gradient(180deg,#070b1f,#090f2a 45%,#070b1f);color:var(--text);line-height:1.6;min-height:100vh}
+a{color:#93c5fd;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{width:min(1180px,92%);margin-inline:auto;padding:28px 0 60px}
+h1,h2{font-family:'Sora','Inter',sans-serif;line-height:1.15}
+.gold{color:var(--gold)}
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-card{width:min(430px,100%);background:var(--card);border:1px solid var(--border);border-radius:24px;padding:36px 30px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.42)}
+.gate-card img{width:86px;height:86px;object-fit:cover;border-radius:20px;margin:0 auto 16px}
+.gate-card h1{font-size:1.7rem;margin-bottom:6px}
+.gate-card p{color:var(--muted);margin-bottom:20px;font-size:.95rem}
+label{display:block;text-align:left;font-weight:600;font-size:.9rem;margin:14px 0 6px}
+input,select{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--border);background:rgba(0,0,0,.28);color:var(--text);font-size:16px;outline:none;min-height:48px;font-family:inherit}
+input:focus,select:focus{border-color:var(--teal)}
+select option{color:#111}
+.btn{display:inline-block;background:var(--grad);color:#06121f;font-weight:800;border:0;border-radius:12px;padding:13px 22px;cursor:pointer;font-size:1rem;min-height:48px;font-family:inherit}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-small{padding:8px 14px;min-height:38px;font-size:.88rem;border-radius:10px}
+#gateForm .btn{width:100%;margin-top:18px}
+.err{display:none;color:var(--danger);margin-top:12px;font-weight:600}
+.back{display:inline-block;margin-top:18px;font-size:.92rem}
+#dashboard{display:none}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.top .brand{display:flex;align-items:center;gap:14px}
+.top img{width:56px;height:56px;object-fit:cover;border-radius:14px}
+.top h1{font-size:clamp(1.6rem,4vw,2.3rem)}
+.sub{color:var(--muted)}
+.private{letter-spacing:.18em;font-size:.75rem;color:var(--gold);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px}
+.card.wide{grid-column:1/-1}
+.card h2{font-size:1.25rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.95rem}
+.linkbtn{display:block;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:14px;padding:13px 16px;margin-top:10px;color:var(--text)}
+.linkbtn:hover{border-color:var(--teal);text-decoration:none}
+.linkbtn strong{color:#5eead4;display:block}
+.linkbtn small{color:var(--muted);word-break:break-all}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;text-align:center}
+.stat b{font-size:1.7rem;display:block;font-family:'Sora',sans-serif}
+.stat span{color:var(--muted);font-size:.85rem}
+form .row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;align-items:end}
+form .row label{margin-top:0}
+.tablewrap{overflow-x:auto;margin-top:16px;border:1px solid var(--border);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);font-size:.95rem}
+th{background:rgba(255,255,255,.06);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:700;background:rgba(0,194,168,.16);color:#5eead4}
+.empty{color:var(--muted);text-align:center;padding:22px}
+.del{background:transparent;border:1px solid var(--border);color:var(--danger);border-radius:9px;padding:6px 12px;cursor:pointer;font-family:inherit}
+.status{margin-top:12px;font-weight:600}.status.ok{color:#5eead4}.status.bad{color:var(--danger)}
+.note{color:var(--muted);font-size:.9rem;margin-top:14px}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}form .row{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}form .row{grid-template-columns:1fr}.top{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="gate-card">
+    <img src="assets/aurevyn-logo.jpg" alt="Aurevyn Digital logo">
+    <p class="private">PRIVATE ADMIN AREA</p>
+    <h1>Aurevyn <span class="gold">Digital</span> Admin</h1>
+    <p>Private dashboard for Zaneera Shah, Founder.<br>Enter your admin password to continue.</p>
+    <form id="gateForm">
+      <label for="pw">Admin password</label>
+      <input type="password" id="pw" placeholder="Admin password" autocomplete="current-password" required>
+      <button class="btn" type="submit">Open Dashboard</button>
+      <p class="err" id="gateErr" role="alert">Wrong password. Please try again.</p>
+    </form>
+    <a class="back" href="index.html">← Back to Aurevyn Digital website</a>
+  </div>
+</div>
+<div id="dashboard">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <img src="assets/aurevyn-logo.jpg" alt="Aurevyn Digital logo">
+        <div>
+          <p class="private">PRIVATE ADMIN AREA</p>
+          <h1>Aurevyn <span class="gold">Digital</span> · Admin</h1>
+          <p class="sub">Company dashboard for Zaneera Shah, Founder</p>
+        </div>
+      </div>
+      <div>
+        <a class="btn btn-ghost btn-small" href="index.html">View Company Site</a>
+        <button class="btn btn-ghost btn-small" id="logoutBtn" type="button">Logout</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statClients">0</b><span>Clients tracked</span></div>
+      <div class="stat"><b id="statActive">0</b><span>Active / in progress</span></div>
+      <div class="stat"><b id="statPaid">0</b><span>Paid / completed</span></div>
+      <div class="stat"><b id="statAmount">0</b><span>Total amount tracked</span></div>
+    </div>
+    <div class="grid">
+      <section class="card">
+        <h2>Company website &amp; demos</h2>
+        <p>Your live Aurevyn Digital site and demo websites.</p>
+        <a class="linkbtn" href="https://zaneerashah74.github.io/Aurevyn-Digital/" target="_blank" rel="noopener"><strong>Aurevyn Digital website ↗</strong><small>zaneerashah74.github.io/Aurevyn-Digital</small></a>
+        <a class="linkbtn" href="https://zaneerashah74.github.io/Aurevyn-Digital/demos/luxury-salon/" target="_blank" rel="noopener"><strong>Luxury salon demo ↗</strong><small>Maison Lumière</small></a>
+        <a class="linkbtn" href="https://zaneerashah74.github.io/Aurevyn-Digital/demos/restaurant-cafe/" target="_blank" rel="noopener"><strong>Restaurant / café demo ↗</strong><small>Ember &amp; Olive</small></a>
+        <a class="linkbtn" href="https://zaneerashah74.github.io/Aurevyn-Digital/demos/clinic/" target="_blank" rel="noopener"><strong>Clinic demo ↗</strong><small>NovaCare Clinic</small></a>
+      </section>
+      <section class="card">
+        <h2>Work profiles</h2>
+        <p>Where clients find and hire you.</p>
+        <a class="linkbtn" href="https://www.fiverr.com/zaneera_shah" target="_blank" rel="noopener"><strong>Fiverr — zaneera_shah ↗</strong><small>4 gigs live</small></a>
+        <a class="linkbtn" href="https://www.linkedin.com/in/zaneera-shah-21377a391/" target="_blank" rel="noopener"><strong>LinkedIn — Zaneera Shah ↗</strong><small>Founder of Aurevyn Digital</small></a>
+        <a class="linkbtn" href="https://www.linkedin.com/company/aurevyn-digital/" target="_blank" rel="noopener"><strong>LinkedIn — Aurevyn Digital page ↗</strong><small>Company page with logo</small></a>
+        <a class="linkbtn" href="https://zaneerashah74.github.io/Zaneera-Portfolio/" target="_blank" rel="noopener"><strong>My Portfolio ↗</strong><small>zaneerashah74.github.io/Zaneera-Portfolio</small></a>
+        <a class="linkbtn" href="https://zaneerashah74.github.io/Zaneera-Portfolio/admin.html" target="_blank" rel="noopener"><strong>Portfolio admin ↗</strong><small>Same password</small></a>
+      </section>
+      <section class="card">
+        <h2>Store &amp; blog</h2>
+        <p>Your other businesses.</p>
+        <a class="linkbtn" href="https://zaneerashah74.github.io/PakDeals-Store/" target="_blank" rel="noopener"><strong>PakDeals store ↗</strong><small>zaneerashah74.github.io/PakDeals-Store</small></a>
+        <a class="linkbtn" href="https://earnsmartusahub.blogspot.com/" target="_blank" rel="noopener"><strong>EarnSmart USA blog ↗</strong><small>earnsmartusahub.blogspot.com</small></a>
+        <a class="linkbtn" href="https://github.com/zaneerashah74" target="_blank" rel="noopener"><strong>GitHub — zaneerashah74 ↗</strong><small>All website repos</small></a>
+      </section>
+      <section class="card wide">
+        <h2>Where client messages go</h2>
+        <p>Client messages come <strong style="color:var(--text)">directly to you</strong> — not stored on this page:</p>
+        <a class="linkbtn" href="https://mail.google.com/" target="_blank" rel="noopener"><strong>Email — zaneerashah74@gmail.com ↗</strong><small>Website contact-form messages arrive in your Gmail</small></a>
+        <a class="linkbtn" href="https://wa.me/923700132182" target="_blank" rel="noopener"><strong>WhatsApp — +92 370 0132182 ↗</strong><small>Clients message you here for orders and booking</small></a>
+        <p class="note">Rule: start work only after a platform order, or 50% advance for direct work.</p>
+      </section>
+      <section class="card wide">
+        <h2>Client tracker</h2>
+        <p>Add every client here. Saved in this browser on this device only.</p>
+        <form id="clientForm" style="margin-top:16px">
+          <div class="row">
+            <div><label for="cName">Client / business name</label><input id="cName" placeholder="e.g. Thusoo Restaurant" required></div>
+            <div><label for="cStatus">Status</label>
+              <select id="cStatus">
+                <option>Lead</option><option>Messaged</option><option>Replied</option>
+                <option>In progress</option><option>Delivered</option><option>Paid</option><option>Completed</option><option>Not interested</option>
+              </select></div>
+            <div><label for="cAmount">Amount</label><input id="cAmount" placeholder="e.g. $80 or PKR 20000"></div>
+            <button class="btn" type="submit">Add Client</button>
+          </div>
+        </form>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Client</th><th>Status</th><th>Amount</th><th>Added</th><th></th></tr></thead>
+            <tbody id="clientRows"></tbody>
+          </table>
+          <p class="empty" id="clientEmpty">No clients yet. Add your first client above.</p>
+        </div>
+      </section>
+      <section class="card wide">
+        <h2>Change admin password</h2>
+        <p>Set a new password for this admin page on this browser/device. Next time, sign in with the new password. The default password works only until you change it here. This is the same password as your portfolio admin.</p>
+        <form id="changePwForm" style="margin-top:8px;max-width:520px">
+          <label for="currentPw">Current password</label>
+          <input type="password" id="currentPw" autocomplete="current-password" required>
+          <label for="newPw">New password (at least 6 characters)</label>
+          <input type="password" id="newPw" autocomplete="new-password" minlength="6" required>
+          <label for="confirmPw">Confirm new password</label>
+          <input type="password" id="confirmPw" autocomplete="new-password" minlength="6" required>
+          <button class="btn" type="submit" style="margin-top:18px">Update Password</button>
+          <p class="status" id="pwStatus" role="status" aria-live="polite"></p>
+        </form>
+        <p class="note">This password is a simple private gate for this static page. It is not a replacement for account security on GitHub, Fiverr or LinkedIn — keep those account passwords private and never share sign-in codes.</p>
+      </section>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var DEFAULT_PASSWORD="zaneera-admin";
+  var HASH_KEY="zaneera_admin_pw_hash_v2";
+  var CLIENT_KEY="aurevyn_clients_v1";
+  var gate=document.getElementById("gate"),dashboard=document.getElementById("dashboard");
+  var passwordInput=document.getElementById("pw"),gateError=document.getElementById("gateErr");
+  function simpleHash(text){
+    var h1=0xdeadbeef,h2=0x41c6ce57;
+    for(var i=0;i<text.length;i++){var ch=text.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}
+    h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+    h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+    return "s"+(h2>>>0).toString(16).padStart(8,"0")+(h1>>>0).toString(16).padStart(8,"0");
+  }
+  function hashPassword(text){
+    if(window.crypto&&crypto.subtle&&window.TextEncoder){
+      return crypto.subtle.digest("SHA-256",new TextEncoder().encode("zaneera-admin::"+text)).then(function(buf){
+        return "sha256:"+Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");
+      }).catch(function(){return simpleHash(text);});
+    }
+    return Promise.resolve(simpleHash(text));
+  }
+  function storedHash(){try{return localStorage.getItem(HASH_KEY)||"";}catch(e){return "";}}
+  function checkPassword(candidate){
+    var saved=storedHash();
+    if(!saved)return Promise.resolve(candidate===DEFAULT_PASSWORD);
+    return hashPassword(candidate).then(function(h){return h===saved;});
+  }
+  function unlock(){gate.style.display="none";dashboard.style.display="block";renderClients();}
+  try{if(sessionStorage.getItem("aurevyn_admin")==="1")unlock();}catch(e){}
+  document.getElementById("gateForm").addEventListener("submit",function(event){
+    event.preventDefault();
+    checkPassword(passwordInput.value).then(function(ok){
+      if(ok){try{sessionStorage.setItem("aurevyn_admin","1");}catch(e){}gateError.style.display="none";passwordInput.value="";unlock();}
+      else{gateError.style.display="block";passwordInput.select();}
+    });
+  });
+  document.getElementById("logoutBtn").addEventListener("click",function(){
+    try{sessionStorage.removeItem("aurevyn_admin");}catch(e){}
+    dashboard.style.display="none";gate.style.display="flex";passwordInput.value="";passwordInput.focus();
+  });
+  var status=document.getElementById("pwStatus");
+  function setStatus(msg,ok){status.textContent=msg;status.className="status "+(ok?"ok":"bad");}
+  document.getElementById("changePwForm").addEventListener("submit",function(event){
+    event.preventDefault();
+    var current=document.getElementById("currentPw").value;
+    var next=document.getElementById("newPw").value;
+    var confirm=document.getElementById("confirmPw").value;
+    if(next.length<6){setStatus("New password must be at least 6 characters.",false);return;}
+    if(next!==confirm){setStatus("New password and confirm password do not match.",false);return;}
+    checkPassword(current).then(function(ok){
+      if(!ok){setStatus("Current password is wrong.",false);return;}
+      return hashPassword(next).then(function(h){
+        try{localStorage.setItem(HASH_KEY,h);}catch(e){setStatus("Could not save password in this browser.",false);return;}
+        document.getElementById("changePwForm").reset();
+        setStatus("Password updated. Next time sign in with your new password on this browser/device.",true);
+      });
+    });
+  });
+  function loadClients(){try{return JSON.parse(localStorage.getItem(CLIENT_KEY)||"[]");}catch(e){return[];}}
+  function saveClients(list){try{localStorage.setItem(CLIENT_KEY,JSON.stringify(list));}catch(e){}}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function amountNumber(s){var n=parseFloat(String(s).replace(/[^0-9.]/g,""));return isNaN(n)?0:n;}
+  function renderClients(){
+    var list=loadClients(),rows=document.getElementById("clientRows");
+    rows.innerHTML=list.map(function(c,i){
+      return "<tr><td><strong>"+esc(c.name)+"</strong></td><td><span class='badge'>"+esc(c.status)+"</span></td><td>"+esc(c.amount||"—")+"</td><td>"+esc(c.date)+"</td><td><button class='del' data-i='"+i+"' type='button'>Delete</button></td></tr>";
+    }).join("");
+    document.getElementById("clientEmpty").style.display=list.length?"none":"block";
+    document.getElementById("statClients").textContent=list.length;
+    document.getElementById("statActive").textContent=list.filter(function(c){return c.status==="In progress"||c.status==="Replied";}).length;
+    document.getElementById("statPaid").textContent=list.filter(function(c){return c.status==="Paid"||c.status==="Completed";}).length;
+    document.getElementById("statAmount").textContent=list.reduce(function(sum,c){return sum+amountNumber(c.amount);},0).toLocaleString();
+    Array.prototype.forEach.call(rows.querySelectorAll(".del"),function(btn){
+      btn.addEventListener("click",function(){
+        var list2=loadClients();list2.splice(Number(btn.getAttribute("data-i")),1);saveClients(list2);renderClients();
+      });
+    });
+  }
+  document.getElementById("clientForm").addEventListener("submit",function(event){
+    event.preventDefault();
+    var name=document.getElementById("cName").value.trim();
+    if(!name)return;
+    var list=loadClients();
+    list.unshift({name:name,status:document.getElementById("cStatus").value,amount:document.getElementById("cAmount").value.trim(),date:new Date().toLocaleDateString("en-GB")});
+    saveClients(list);event.target.reset();renderClients();
+  });
+})();
+</script>
+</body>
+</html>
